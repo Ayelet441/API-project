@@ -19,6 +19,7 @@ namespace API_hm_3.Controllers
 
         // GET: api/<OrdersController>
         [HttpGet]
+        //The assignment asks all functions to use async/await: return Task<IEnumerable<string>> and await the service
         public IEnumerable<string> Get()
         {
             return new string[] { "value1", "value2" };

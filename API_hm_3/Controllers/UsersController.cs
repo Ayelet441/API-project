@@ -32,6 +32,7 @@ namespace API_hm_3.Controllers
         {
             User user = await userService.GetUserById(id);
             if (user != null)
+                //Ok() sends no user back: what should GET by id return when the user exists?
                 return Ok();
             return NotFound();
         }
@@ -40,6 +41,7 @@ namespace API_hm_3.Controllers
         [HttpPost]
         public IActionResult Post([FromBody] User User)
         {
+            //Where is the password strength check? The assignment asks a weak password to return 400: call the password service here, before AddUser
             return CreatedAtAction(nameof(Get), userService.AddUser(User));
         }
 
@@ -50,6 +52,7 @@ namespace API_hm_3.Controllers
             User user = await userService.Login(loginUser);
             if(user != null)
                 return CreatedAtAction(nameof(Get), user);
+            //The assignment asks a login with a wrong password to return 204 NoContent: what does this return?
             return NotFound("שם משתמש או סיסמא אינם נכונים");
         }
 
@@ -57,6 +60,7 @@ namespace API_hm_3.Controllers
         [HttpPut("{id}")]
         public async Task<ActionResult<User>> Put(int id, [FromBody] User userToUpdate)
         {
+            //Where is the password strength check? The assignment asks a weak password to return 400: call the password service here, before UpdateUser
             await userService.UpdateUser(id, userToUpdate);
             return Ok();
         }

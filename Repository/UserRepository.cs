@@ -26,6 +26,7 @@ namespace Repository
         public User AddUser(User user)
         {
             _dbcontext.Users.Add(user);
+            //The assignment asks database calls to be async: use await _dbcontext.SaveChangesAsync() in an async method
             _dbcontext.SaveChanges();
             return user;
         }
