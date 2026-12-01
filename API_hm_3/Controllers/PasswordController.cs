@@ -25,6 +25,7 @@ namespace API_hm_3.Controllers
 
         // POST api/<PasswordController>
         [HttpPost]
+        //The assignment asks this controller to take the password service's interface in its constructor and call it: where is that service?
         public ActionResult<int> Post([FromBody] string password)
         {
             var strength = Zxcvbn.Core.EvaluatePassword(password);

@@ -9,6 +9,7 @@ email.textContent = `mail: ${curUser.email}`
 password.value = curUser.password
 fname.value = curUser.firstName
 lname.value = curUser.lastName
+//Function names are camelCase in JavaScript: update
 const Update = async () => {
     const updateData = {
         Email: curUser.email,
