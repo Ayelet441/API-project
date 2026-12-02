@@ -27,6 +27,7 @@ namespace API_hm_3.Controllers
 
         // GET api/<CategoriesController>/5
         [HttpGet("{id}")]
+        //The assignment asks all functions to use async/await: return Task<...> and await the service call
         public string Get(int id)
         {
             return "value";

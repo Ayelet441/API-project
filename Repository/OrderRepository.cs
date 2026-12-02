@@ -18,6 +18,7 @@ namespace Repository
         public Order AddOrder(Order order)
         {
             _dbcontext.Orders.Add(order);
+            //The assignment asks for no blocking calls: use await SaveChangesAsync() and make AddOrder async
             _dbcontext.SaveChanges();
             return order;
         }
