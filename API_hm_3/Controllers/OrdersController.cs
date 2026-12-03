@@ -19,6 +19,7 @@ namespace API_hm_3.Controllers
 
         // GET: api/<OrdersController>
         [HttpGet]
+        //The assignment asks all functions to use async/await: return Task<...> and await the service call
         public IEnumerable<string> Get()
         {
             return new string[] { "value1", "value2" };
@@ -35,6 +36,7 @@ namespace API_hm_3.Controllers
         [HttpPost]
         public IActionResult Post([FromBody] Order order)
         {
+            //The assignment asks all functions to use async/await: make AddOrder return Task<Order> and await it here
             return CreatedAtAction(nameof(Get), orderService.AddOrder(order));
         }
 

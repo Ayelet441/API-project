@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Service;
+//This using isn't used in this file: you can remove it
 using System.Reflection.PortableExecutable;
 using System.Text.Json;
 using Entities;
@@ -45,6 +46,7 @@ namespace API_hm_3.Controllers
 
         // POST api/<LoginController>
         [HttpPost("login")]
+        //The assignment asks to write a log message with ILogger when a user logs in: receive ILogger<UsersController> in the constructor and call it here
         public async Task<IActionResult> Login([FromBody] LoginUser loginUser)
         {
             User user = await userService.Login(loginUser);
