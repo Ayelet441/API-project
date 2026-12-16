@@ -21,5 +21,14 @@ namespace Repository
             _dbcontext.SaveChanges();
             return order;
         }
+
+        public async Task<Order> GetOrderById(int id)
+        {
+            Order order = await _dbcontext.Orders.FindAsync(id);
+            if (order == null)
+                return null;
+            return order;
+        }
     }
 }
+

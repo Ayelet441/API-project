@@ -8,14 +8,39 @@
     ".NETCoreApp,Version=v10.0": {
       "API_hm_3/1.0.0": {
         "dependencies": {
+          "AutoMapper.Extensions.Microsoft.DependencyInjection": "12.0.0",
+          "DTOs": "1.0.0",
           "Entities": "1.0.0",
           "Microsoft.AspNetCore.OpenApi": "10.0.13",
+          "NLog.MailKit": "6.1.6",
+          "NLog.Web.AspNetCore": "6.3.0",
           "Service": "1.0.0",
           "Swashbuckle.AspNetCore": "10.3.1",
           "zxcvbn-core": "7.0.92"
         },
         "runtime": {
           "API_hm_3.dll": {}
+        }
+      },
+      "AutoMapper/12.0.0": {
+        "runtime": {
+          "lib/netstandard2.1/AutoMapper.dll": {
+            "assemblyVersion": "12.0.0.0",
+            "fileVersion": "12.0.0.0",
+            "localPath": "AutoMapper.dll"
+          }
+        }
+      },
+      "AutoMapper.Extensions.Microsoft.DependencyInjection/12.0.0": {
+        "dependencies": {
+          "AutoMapper": "12.0.0"
+        },
+        "runtime": {
+          "lib/netstandard2.1/AutoMapper.Extensions.Microsoft.DependencyInjection.dll": {
+            "assemblyVersion": "12.0.0.0",
+            "fileVersion": "12.0.0.0",
+            "localPath": "AutoMapper.Extensions.Microsoft.DependencyInjection.dll"
+          }
         }
       },
       "Azure.Core/1.50.0": {
@@ -43,6 +68,27 @@
             "assemblyVersion": "1.17.1.0",
             "fileVersion": "1.1700.125.56903",
             "localPath": "Azure.Identity.dll"
+          }
+        }
+      },
+      "BouncyCastle.Cryptography/2.7.0": {
+        "runtime": {
+          "lib/net6.0/BouncyCastle.Cryptography.dll": {
+            "assemblyVersion": "2.0.0.0",
+            "fileVersion": "2.7.0.16391",
+            "localPath": "BouncyCastle.Cryptography.dll"
+          }
+        }
+      },
+      "MailKit/4.18.1": {
+        "dependencies": {
+          "MimeKit": "4.18.1"
+        },
+        "runtime": {
+          "lib/net10.0/MailKit.dll": {
+            "assemblyVersion": "4.18.0.0",
+            "fileVersion": "4.18.1.0",
+            "localPath": "MailKit.dll"
           }
         }
       },
@@ -399,6 +445,64 @@
           }
         }
       },
+      "MimeKit/4.18.1": {
+        "dependencies": {
+          "BouncyCastle.Cryptography": "2.7.0"
+        },
+        "runtime": {
+          "lib/net10.0/MimeKit.dll": {
+            "assemblyVersion": "4.18.0.0",
+            "fileVersion": "4.18.1.0",
+            "localPath": "MimeKit.dll"
+          }
+        }
+      },
+      "NLog/6.2.2": {
+        "runtime": {
+          "lib/netstandard2.1/NLog.dll": {
+            "assemblyVersion": "6.0.0.0",
+            "fileVersion": "6.2.2.5975",
+            "localPath": "NLog.dll"
+          }
+        }
+      },
+      "NLog.Extensions.Logging/6.3.0": {
+        "dependencies": {
+          "NLog": "6.2.2"
+        },
+        "runtime": {
+          "lib/net10.0/NLog.Extensions.Logging.dll": {
+            "assemblyVersion": "6.0.0.0",
+            "fileVersion": "6.3.0.0",
+            "localPath": "NLog.Extensions.Logging.dll"
+          }
+        }
+      },
+      "NLog.MailKit/6.1.6": {
+        "dependencies": {
+          "MailKit": "4.18.1",
+          "NLog": "6.2.2"
+        },
+        "runtime": {
+          "lib/netstandard2.1/NLog.MailKit.dll": {
+            "assemblyVersion": "6.0.0.0",
+            "fileVersion": "6.1.6.0",
+            "localPath": "NLog.MailKit.dll"
+          }
+        }
+      },
+      "NLog.Web.AspNetCore/6.3.0": {
+        "dependencies": {
+          "NLog.Extensions.Logging": "6.3.0"
+        },
+        "runtime": {
+          "lib/net10.0/NLog.Web.AspNetCore.dll": {
+            "assemblyVersion": "6.0.0.0",
+            "fileVersion": "6.3.0.0",
+            "localPath": "NLog.Web.AspNetCore.dll"
+          }
+        }
+      },
       "Swashbuckle.AspNetCore/10.3.1": {
         "dependencies": {
           "Swashbuckle.AspNetCore.Swagger": "10.3.1",
@@ -503,8 +607,22 @@
           }
         }
       },
+      "DTOs/1.0.0": {
+        "dependencies": {
+          "AutoMapper.Extensions.Microsoft.DependencyInjection": "12.0.0"
+        },
+        "runtime": {
+          "DTOs.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
       "Entities/1.0.0": {
         "dependencies": {
+          "AutoMapper.Extensions.Microsoft.DependencyInjection": "12.0.0",
+          "NLog.MailKit": "6.1.6",
+          "NLog.Web.AspNetCore": "6.3.0",
           "Swashbuckle.AspNetCore": "10.3.1"
         },
         "runtime": {
@@ -516,8 +634,11 @@
       },
       "Repository/1.0.0": {
         "dependencies": {
+          "AutoMapper.Extensions.Microsoft.DependencyInjection": "12.0.0",
           "Entities": "1.0.0",
           "Microsoft.EntityFrameworkCore.SqlServer": "10.0.15",
+          "NLog.MailKit": "6.1.6",
+          "NLog.Web.AspNetCore": "6.3.0",
           "Swashbuckle.AspNetCore": "10.3.1"
         },
         "runtime": {
@@ -529,9 +650,13 @@
       },
       "Service/1.0.0": {
         "dependencies": {
+          "AutoMapper.Extensions.Microsoft.DependencyInjection": "12.0.0",
           "Entities": "1.0.0",
+          "NLog.MailKit": "6.1.6",
+          "NLog.Web.AspNetCore": "6.3.0",
           "Repository": "1.0.0",
-          "Swashbuckle.AspNetCore": "10.3.1"
+          "Swashbuckle.AspNetCore": "10.3.1",
+          "zxcvbn-core": "7.0.92"
         },
         "runtime": {
           "Service.dll": {
@@ -548,6 +673,20 @@
       "serviceable": false,
       "sha512": ""
     },
+    "AutoMapper/12.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-0Rmg0zI5AFu1O/y//o9VGyhxKjhggWpk9mOA1tp0DEVx40c61bs+lnQv+0jUq8XbniF7FKgIVvI1perqiMtLrA==",
+      "path": "automapper/12.0.0",
+      "hashPath": "automapper.12.0.0.nupkg.sha512"
+    },
+    "AutoMapper.Extensions.Microsoft.DependencyInjection/12.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-XCJ4E3oKrbRl1qY9Mr+7uyC0xZj1+bqQjmQRWTiTKiVuuXTny+7YFWHi20tPjwkMukLbicN6yGlDy5PZ4wyi1w==",
+      "path": "automapper.extensions.microsoft.dependencyinjection/12.0.0",
+      "hashPath": "automapper.extensions.microsoft.dependencyinjection.12.0.0.nupkg.sha512"
+    },
     "Azure.Core/1.50.0": {
       "type": "package",
       "serviceable": true,
@@ -561,6 +700,20 @@
       "sha512": "sha512-MSZkBrctcpiGxs9Cvr2VKKoN6qFLZlP3I6xuCWJ9iTgitI5Rgxtk5gfOSpXPZE3+CJmZ/mnqpQyGyjawFn5Vvg==",
       "path": "azure.identity/1.17.1",
       "hashPath": "azure.identity.1.17.1.nupkg.sha512"
+    },
+    "BouncyCastle.Cryptography/2.7.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-U+12df8UEWHgBi04YVf/Lgi2dy3SItlIYvHjjEVa/BngCQIzDCDRBk50DDByCfDvSbe5pRNFr3b7UrVK2kMcLw==",
+      "path": "bouncycastle.cryptography/2.7.0",
+      "hashPath": "bouncycastle.cryptography.2.7.0.nupkg.sha512"
+    },
+    "MailKit/4.18.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-EssBsnKHvIcH1QpqqsVUEWAlAHI3dkGXJpKAzSNJ8PGjClNynSo9bRkT68jVZkxhREm0Z51Dwu3127f4WfIiRg==",
+      "path": "mailkit/4.18.1",
+      "hashPath": "mailkit.4.18.1.nupkg.sha512"
     },
     "Microsoft.AspNetCore.OpenApi/10.0.13": {
       "type": "package",
@@ -702,6 +855,41 @@
       "path": "microsoft.sqlserver.server/1.0.0",
       "hashPath": "microsoft.sqlserver.server.1.0.0.nupkg.sha512"
     },
+    "MimeKit/4.18.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-D8AfFVMFVJldWmhQWCziC9nWUN/zayFFBAKpyjVyCeh0tqBiI9jtUVuMrKgWw1EGnCp09msDZldbRvp2jfUehQ==",
+      "path": "mimekit/4.18.1",
+      "hashPath": "mimekit.4.18.1.nupkg.sha512"
+    },
+    "NLog/6.2.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Hoxigm/d7wY/+y4y2ILF2ERSojhxgLd8ASBZQbrnm52jB5NHkF4AWW5tZzMxJ/HTOp0bLwClGOokrA31iSXuMA==",
+      "path": "nlog/6.2.2",
+      "hashPath": "nlog.6.2.2.nupkg.sha512"
+    },
+    "NLog.Extensions.Logging/6.3.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ZTgiFC5LrNp32CrgqfOf2CIQmfIVEh2/E2IknNu1c/AofW/Gi7J+rEpIa7yAJoH+BTb1RX13D3XZ4HB0LKzT5A==",
+      "path": "nlog.extensions.logging/6.3.0",
+      "hashPath": "nlog.extensions.logging.6.3.0.nupkg.sha512"
+    },
+    "NLog.MailKit/6.1.6": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-DFt2WUvRIWk3KGWk4zZLwj0cK/OSgFH3e6wwf4MQNImMdv4x0Uyq/pwcsdlyIz1YcmWJLZc8YifFNvpFZUzlyA==",
+      "path": "nlog.mailkit/6.1.6",
+      "hashPath": "nlog.mailkit.6.1.6.nupkg.sha512"
+    },
+    "NLog.Web.AspNetCore/6.3.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-6U2KovjKpU6t60Zf2LWeqMgiF815mu1m54TNPB8Djg+jrLMslfjLSXLGGmDfsVK27i1Y+P82C6uhwRxppEXdKw==",
+      "path": "nlog.web.aspnetcore/6.3.0",
+      "hashPath": "nlog.web.aspnetcore.6.3.0.nupkg.sha512"
+    },
     "Swashbuckle.AspNetCore/10.3.1": {
       "type": "package",
       "serviceable": true,
@@ -771,6 +959,11 @@
       "sha512": "sha512-3CKGKJe4SnFrks38EuF4iq1DT6IqsyNu/zMQp9GOpaipb7qdZndjjTXQa1/dkNh/OoxD0/aTcIBrRrbD4ALeGQ==",
       "path": "zxcvbn-core/7.0.92",
       "hashPath": "zxcvbn-core.7.0.92.nupkg.sha512"
+    },
+    "DTOs/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
     },
     "Entities/1.0.0": {
       "type": "project",

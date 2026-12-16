@@ -15,3 +15,6 @@
     flex-direction: column;
     background-color: blue
 }
+progress {
+    display: none
+}

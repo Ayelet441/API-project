@@ -1,8 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using DTOs;
+using Entities;
+using Microsoft.AspNetCore.Mvc;
 using Service;
 using System.Reflection.PortableExecutable;
 using System.Text.Json;
-using Entities;
+using DTOs;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -13,58 +16,58 @@ namespace API_hm_3.Controllers
     public class UsersController : ControllerBase
     {
         private readonly IUserService userService;
+        private readonly ILogger<UsersController> _logger;
+        private readonly IMapper _mapper;
 
-        public UsersController(IUserService userService)
+        public UsersController(IUserService userService, ILogger<UsersController> logger, IMapper mapper)
         {
             this.userService = userService;
+            _logger = logger;
+            _mapper = mapper;
         }
-
-        // GET: api/<LoginController>
-        [HttpGet]
-        public IEnumerable<string> Get()
-        {
-            return new string[] { "value1", "value2" };
-        }
-
+        
         // GET api/<LoginController>/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<User>> Get(int id)
+        public async Task<ActionResult<UserDTOResponse>> Get(int id)
         {
             User user = await userService.GetUserById(id);
             if (user != null)
-                return Ok();
+            {
+                UserDTOResponse userDTOResponse = _mapper.Map<User,UserDTOResponse>(user);
+                return Ok(userDTOResponse);
+            }
             return NotFound();
         }
 
         // POST api/<LoginController>
         [HttpPost]
-        public IActionResult Post([FromBody] User User)
+        public ActionResult<UserDTOResponse> Post([FromBody] UserDTORequest userDTORegister)
         {
-            return CreatedAtAction(nameof(Get), userService.AddUser(User));
+            User user = _mapper.Map<UserDTORequest, User>(userDTORegister);
+            UserDTOResponse userDTOResponse = _mapper.Map<User, UserDTOResponse>(userService.AddUser(user));
+            return CreatedAtAction(nameof(Get), new { Id = userDTOResponse.userId }, userDTOResponse);
         }
 
         // POST api/<LoginController>
         [HttpPost("login")]
-        public async Task<IActionResult> Login([FromBody] LoginUser loginUser)
+        public async Task<ActionResult<UserDTOResponseLogin>> Login([FromBody] UserDTOLogin userDTOLogin)
         {
-            User user = await userService.Login(loginUser);
-            if(user != null)
-                return CreatedAtAction(nameof(Get), user);
+            _logger.LogInformation($"Login attemped with User Name, {userDTOLogin.email} and password {userDTOLogin.password}");
+            User user = _mapper.Map<UserDTOLogin, User>(userDTOLogin);
+            UserDTOResponseLogin userDTOResponseLogin = _mapper.Map<User, UserDTOResponseLogin>(await userService.Login(user));
+            if(userDTOResponseLogin != null)
+                return CreatedAtAction(nameof(Get), new { Id = userDTOResponseLogin.userId }, userDTOResponseLogin);
             return NotFound("שם משתמש או סיסמא אינם נכונים");
         }
 
         // PUT api/<LoginController>/5
         [HttpPut("{id}")]
-        public async Task<ActionResult<User>> Put(int id, [FromBody] User userToUpdate)
+        public async Task<ActionResult<UserDTOResponse>> Put(int id, [FromBody] UserDTORequest userToUpdate)
         {
-            await userService.UpdateUser(id, userToUpdate);
-            return Ok();
-        }
-
-        // DELETE api/<LoginController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
+            User user = _mapper.Map<UserDTORequest, User>(userToUpdate);
+            user.UserId = id;
+            UserDTOResponse userDTOResponse = _mapper.Map<User, UserDTOResponse>( await userService.UpdateUser(user));
+            return Ok(userDTOResponse);
         }
     }
 }

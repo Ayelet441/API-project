@@ -15,7 +15,6 @@ const Update = async () => {
         Password: password.value,
         FirstName: fname.value,
         LastName: lname.value,
-        UserId: curUser.userId
     }
     const responsePut = await fetch(`api/Users/${curUser.userId}`, {
         method: 'PUT',

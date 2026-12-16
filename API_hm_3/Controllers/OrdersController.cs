@@ -1,6 +1,8 @@
-﻿using Entities;
+﻿using AutoMapper;
+using Entities;
 using Microsoft.AspNetCore.Mvc;
 using Service;
+using DTOs;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -10,44 +12,35 @@ namespace API_hm_3.Controllers
     [ApiController]
     public class OrdersController : ControllerBase
     {
-        private readonly IOrderService orderService;
+        private readonly IOrderService _orderService;
+        private readonly IMapper _mapper;
 
-        public OrdersController(IOrderService orderService)
+        public OrdersController(IOrderService orderService, IMapper _mapper)
         {
-            this.orderService = orderService;
-        }
-
-        // GET: api/<OrdersController>
-        [HttpGet]
-        public IEnumerable<string> Get()
-        {
-            return new string[] { "value1", "value2" };
-        }
-
-        // GET api/<OrdersController>/5
-        [HttpGet("{id}")]
-        public string Get(int id)
-        {
-            return "value";
+            this._orderService = orderService;
+            this._mapper = _mapper;
         }
 
         // POST api/<OrdersController>
         [HttpPost]
-        public IActionResult Post([FromBody] Order order)
+        public IActionResult Post([FromBody] OrderDTORequest orderDTORequest)
         {
-            return CreatedAtAction(nameof(Get), orderService.AddOrder(order));
+            Order order = _mapper.Map<OrderDTORequest, Order>(orderDTORequest);
+            OrderDTOResponse orderDTOResponse = this._mapper.Map<Order, OrderDTOResponse>(this._orderService.AddOrder(order));
+            return CreatedAtAction(nameof(Get),new { id = orderDTOResponse.OrderId }, orderDTOResponse);
         }
 
-        // PUT api/<OrdersController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
+        // GET api/<LoginController>/5
+        [HttpGet("{id}")]
+        public async Task<ActionResult<UserDTOResponse>> Get(int id)
         {
-        }
-
-        // DELETE api/<OrdersController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
+            Order order = await _orderService.GetOrderById(id);
+            if (order != null)
+            {
+               // UserDTOResponse userDTOResponse = _mapper.Map<User, UserDTOResponse>(order);
+                return Ok(order);
+            }
+            return NotFound();
         }
     }
 }

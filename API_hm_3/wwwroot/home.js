@@ -51,7 +51,8 @@ const log = async () => {
 
 const checkpass = async () => {
     const password = document.getElementById("password").value;
-    const progress = document.getElementById("progress");
+    let progress = document.getElementById("progress");
+    progress.style.display = "flex"
     const ResponsePost = await fetch("api/password", {
         method: 'POST',
         headers: {

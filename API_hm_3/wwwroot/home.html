@@ -21,6 +21,9 @@
         button{
             margin-top: 1vh;
         }
+        progress {
+            display: none
+        }
     </style>
     <script src="home.js" defer></script>
 </head>
@@ -37,7 +40,7 @@
         <label for="#mail">שם משתמש</label>
         <input type="email" id="mail">
         <label for="#password">סיסמא</label>
-        <input type="password" id="password">
+        <input type="password" id="pass">
         <button onclick="checkpass()" id="check">בדוק חוזק סיסמא</button>
         <progress value="0" max="4" id="progress"></progress>
         <label for="#fname">שם פרטי</label>

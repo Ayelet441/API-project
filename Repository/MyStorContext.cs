@@ -56,7 +56,6 @@ public partial class MyStorContext : DbContext
             entity.ToTable("OrderItem");
 
             entity.Property(e => e.OrderItemId)
-                .ValueGeneratedNever()
                 .HasColumnName("Order_Item_Id");
             entity.Property(e => e.OrderId).HasColumnName("Order_Id");
             entity.Property(e => e.ProductId).HasColumnName("Product_Id");

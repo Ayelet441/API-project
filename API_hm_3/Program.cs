@@ -1,11 +1,16 @@
 using Microsoft.EntityFrameworkCore;
+using NLog.Web;
 using Repository;
 using Repository.Models;
 using Service;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 var builder = WebApplication.CreateBuilder(args);
-
+//private readonly ILogger<Program> _logger;
+//public Program(ILogger<Program> logger)
+//{
+//    this._logger = logger;
+//}
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -19,8 +24,10 @@ builder.Services.AddScoped<ICategoryRepository,  CategoryRepository>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IOrderService, OrderService>();
+builder.Services.AddScoped<IPasswordService, PasswordService>();
 builder.Services.AddDbContext<MyStorContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("Default")), ServiceLifetime.Transient);
-
+builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+builder.Host.UseNLog();
 
 var app = builder.Build();
 
@@ -28,6 +35,7 @@ var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
+
     app.MapOpenApi();
     app.UseSwaggerUI(options =>
     {

@@ -19,5 +19,11 @@ namespace Service
         {
             return repository.AddOrder(order);
         }
+
+        public async Task<Order> GetOrderById(int id) 
+        {
+            return await repository.GetOrderById(id);
+        }
+        
     }
 }

@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Service;
 using Zxcvbn;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
@@ -9,38 +10,18 @@ namespace API_hm_3.Controllers
     [ApiController]
     public class PasswordController : ControllerBase
     {
-        // GET: api/<PasswordController>
-        [HttpGet]
-        public IEnumerable<string> Get()
-        {
-            return new string[] { "value1", "value2" };
-        }
+        private readonly IPasswordService _passwordService;
 
-        // GET api/<PasswordController>/5
-        [HttpGet("{id}")]
-        public string Get(int id)
+        public PasswordController(IPasswordService passwordService)
         {
-            return "value";
+            this._passwordService = passwordService;
         }
 
         // POST api/<PasswordController>
         [HttpPost]
         public ActionResult<int> Post([FromBody] string password)
         {
-            var strength = Zxcvbn.Core.EvaluatePassword(password);
-            return strength.Score;
-        }
-
-        // PUT api/<PasswordController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody] string value)
-        {
-        }
-
-        // DELETE api/<PasswordController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
+            return this._passwordService.CheckPasswordStrength(password);
         }
     }
 }

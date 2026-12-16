@@ -16,7 +16,7 @@ public partial class OrderItem
 
     public int Quantity { get; set; }
 
-    [JsonIgnore]
+    //[JsonIgnore]
     public virtual Order Order { get; set; }
 
     public virtual Product Product { get; set; }
