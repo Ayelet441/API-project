@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__mystor-db__describe_entities",
+      "mcp__mystor-db__read_records",
+      "mcp__mystor-db__aggregate_records"
+    ],
+    "deny": [
+      "mcp__mystor-db__create_record",
+      "mcp__mystor-db__update_record",
+      "mcp__mystor-db__delete_record",
+      "mcp__mystor-db__execute_entity"
+    ]
+  }
+}

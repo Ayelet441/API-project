@@ -16,6 +16,17 @@ In Development, Swagger UI is served at `/swagger` (backed by `/openapi/v1.json`
 
 There is no test project and no lint configuration.
 
+## Database MCP server
+
+`.mcp.json` registers `mystor-db`, a read-only MCP server for the database, run by Data API builder (`dab`) from `dab-config.json`. Tables are read-only, write tools are off, `Users.Password` is hidden, and `.claude/settings.json` denies the write tools. The connection string is not in the repo; `dab-config.json` reads it from the `MYSTOR_CONNECTION` environment variable. To set up on a new machine:
+
+```powershell
+dotnet tool install -g Microsoft.DataApiBuilder
+[Environment]::SetEnvironmentVariable('MYSTOR_CONNECTION', 'Server=<server>;Database=My_Stor;Integrated Security=True;TrustServerCertificate=True', 'User')
+```
+
+Then restart Claude Code and approve the server.
+
 ## Architecture
 
 Layered ASP.NET Core Web API (an online store: users, products, categories, orders), split into five projects. Dependency direction:
