@@ -26,6 +26,7 @@ dotnet test Tests/IntegrationTests        # needs SQL Server
 
 - **`Tests/UnitTests`** (xUnit + Moq): controllers with a mocked service and the real `AutoMapping` profile (`TestMapperFactory`), services with a mocked repository, and `PasswordService` with real zxcvbn.
 - **`Tests/IntegrationTests`** (xUnit + `WebApplicationFactory<Program>`): calls the real API over HTTP against a real SQL Server database, `My_Stor_Test`. `DatabaseFixture` drops and recreates it once per run with `EnsureCreated()` and seeds it from `SeedData`. `CustomWebApplicationFactory` refuses any database name other than `My_Stor_Test`, and removes the logging providers so NLog doesn't send emails. Override the connection string with the `MYSTOR_TEST_CONNECTION` environment variable.
+- Existing tests are protected by a `PreToolUse` hook (`.claude/hooks/protect-tests.ps1`, registered in `.claude/settings.json`): Claude cannot edit or delete test files under `Tests/` that are tracked by git, or change them through shell commands. It may add new test files (they stay editable until committed). Change existing tests by hand.
 - Test names follow `Method_Scenario_ExpectedResult`. All integration test classes use `[Collection(DatabaseCollection.Name)]`, so they share one database and don't run in parallel.
 
 ## Database MCP server

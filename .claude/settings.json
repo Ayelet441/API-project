@@ -11,5 +11,18 @@
       "mcp__mystor-db__delete_record",
       "mcp__mystor-db__execute_entity"
     ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect-tests.ps1\""
+          }
+        ]
+      }
+    ]
   }
 }
