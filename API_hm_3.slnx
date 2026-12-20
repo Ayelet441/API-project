@@ -2,6 +2,10 @@
   <Folder Name="/Solution Items/">
     <File Path=".gitignore" />
   </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/IntegrationTests/IntegrationTests.csproj" />
+    <Project Path="Tests/UnitTests/UnitTests.csproj" />
+  </Folder>
   <Project Path="API_hm_3/API_hm_3.csproj" />
   <Project Path="DTOs/DTOs.csproj" Id="73a00473-17fb-491a-8206-03bddcfecbd9" />
   <Project Path="Entities/Entities.csproj" Id="f9c1f6da-9d97-4f11-9201-1c6312a4f3d1" />

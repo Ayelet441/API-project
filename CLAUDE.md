@@ -14,7 +14,19 @@ dotnet run --project API_hm_3 --launch-profile https   # https://localhost:7097
 
 In Development, Swagger UI is served at `/swagger` (backed by `/openapi/v1.json`), and the static frontend at `/home.html`. `API_hm_3/API_hm_3.http` can be used for manual requests.
 
-There is no test project and no lint configuration.
+There is no lint configuration.
+
+## Tests
+
+```powershell
+dotnet test API_hm_3.slnx                 # all tests
+dotnet test Tests/UnitTests               # fast, no database needed
+dotnet test Tests/IntegrationTests        # needs SQL Server
+```
+
+- **`Tests/UnitTests`** (xUnit + Moq): controllers with a mocked service and the real `AutoMapping` profile (`TestMapperFactory`), services with a mocked repository, and `PasswordService` with real zxcvbn.
+- **`Tests/IntegrationTests`** (xUnit + `WebApplicationFactory<Program>`): calls the real API over HTTP against a real SQL Server database, `My_Stor_Test`. `DatabaseFixture` drops and recreates it once per run with `EnsureCreated()` and seeds it from `SeedData`. `CustomWebApplicationFactory` refuses any database name other than `My_Stor_Test`, and removes the logging providers so NLog doesn't send emails. Override the connection string with the `MYSTOR_TEST_CONNECTION` environment variable.
+- Test names follow `Method_Scenario_ExpectedResult`. All integration test classes use `[Collection(DatabaseCollection.Name)]`, so they share one database and don't run in parallel.
 
 ## Database MCP server
 
