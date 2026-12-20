@@ -37,8 +37,8 @@ namespace API_hm_3.Controllers
             Order order = await _orderService.GetOrderById(id);
             if (order != null)
             {
-               // UserDTOResponse userDTOResponse = _mapper.Map<User, UserDTOResponse>(order);
-                return Ok(order);
+                OrderDTOResponse orderDTOResponse = _mapper.Map<Order, OrderDTOResponse>(order);
+                return Ok(orderDTOResponse);
             }
             return NotFound();
         }

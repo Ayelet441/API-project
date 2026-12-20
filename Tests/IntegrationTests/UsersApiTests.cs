@@ -110,5 +110,15 @@ namespace IntegrationTests
             Assert.NotNull(savedUser);
             Assert.Equal(UpdatedLastName, savedUser.lastName);
         }
+
+        [Fact]
+        public async Task UpdateUser_MissingUser_ReturnsNotFound()
+        {
+            UserDTORequest request = new(CreateUniqueEmail(), FirstName, LastName, Password);
+
+            HttpResponseMessage response = await _client.PutAsJsonAsync($"{UsersRoute}/{SeedData.MissingId}", request);
+
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        }
     }
 }

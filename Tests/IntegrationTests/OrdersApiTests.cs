@@ -48,13 +48,18 @@ namespace IntegrationTests
         }
 
         [Fact]
-        public async Task GetOrderById_AfterCreate_ReturnsOk()
+        public async Task GetOrderById_AfterCreate_ReturnsOrderWithItems()
         {
-            HttpResponseMessage createResponse = await _client.PostAsJsonAsync(OrdersRoute, await CreateOrderRequestAsync());
+            OrderDTORequest request = await CreateOrderRequestAsync();
+            HttpResponseMessage createResponse = await _client.PostAsJsonAsync(OrdersRoute, request);
 
             HttpResponseMessage response = await _client.GetAsync(createResponse.Headers.Location);
 
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            OrderDTOResponse? order = await response.Content.ReadFromJsonAsync<OrderDTOResponse>();
+            Assert.NotNull(order);
+            Assert.Equal(request.UserId, order.UserId);
+            Assert.Equal(request.orderItems.Single(), Assert.Single(order.orderItems));
         }
 
         [Fact]

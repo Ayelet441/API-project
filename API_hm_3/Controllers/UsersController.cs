@@ -67,6 +67,8 @@ namespace API_hm_3.Controllers
             User user = _mapper.Map<UserDTORequest, User>(userToUpdate);
             user.UserId = id;
             UserDTOResponse userDTOResponse = _mapper.Map<User, UserDTOResponse>( await userService.UpdateUser(user));
+            if (userDTOResponse == null)
+                return NotFound();
             return Ok(userDTOResponse);
         }
     }

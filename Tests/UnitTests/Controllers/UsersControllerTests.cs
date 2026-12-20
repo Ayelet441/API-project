@@ -125,5 +125,16 @@ namespace UnitTests.Controllers
             UserDTOResponse user = Assert.IsType<UserDTOResponse>(okResult.Value);
             Assert.Equal(ExistingUserId, user.userId);
         }
+
+        [Fact]
+        public async Task Put_UserDoesNotExist_ReturnsNotFound()
+        {
+            UserDTORequest request = new(Email, FirstName, LastName, Password);
+            _userServiceMock.Setup(service => service.UpdateUser(It.IsAny<User>())).ReturnsAsync((User)null!);
+
+            ActionResult<UserDTOResponse> result = await _controller.Put(MissingUserId, request);
+
+            Assert.IsType<NotFoundResult>(result.Result);
+        }
     }
 }

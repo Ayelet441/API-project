@@ -43,15 +43,26 @@ namespace UnitTests.Controllers
         }
 
         [Fact]
-        public async Task Get_OrderExists_ReturnsOk()
+        public async Task Get_OrderExists_ReturnsOkWithMappedOrderAndItems()
         {
-            Order order = new() { OrderId = NewOrderId, UserId = UserId, TotalPrice = TotalPrice, Date = OrderDate };
+            Order order = new()
+            {
+                OrderId = NewOrderId,
+                UserId = UserId,
+                TotalPrice = TotalPrice,
+                Date = OrderDate,
+                OrderItems = [new OrderItem { ProductId = ProductId, Quantity = Quantity }]
+            };
             _orderServiceMock.Setup(service => service.GetOrderById(NewOrderId)).ReturnsAsync(order);
 
             var result = await _controller.Get(NewOrderId);
 
             OkObjectResult okResult = Assert.IsType<OkObjectResult>(result.Result);
-            Assert.Same(order, okResult.Value);
+            OrderDTOResponse orderResponse = Assert.IsType<OrderDTOResponse>(okResult.Value);
+            Assert.Equal(NewOrderId, orderResponse.OrderId);
+            Assert.Equal(UserId, orderResponse.UserId);
+            Assert.Equal(TotalPrice, orderResponse.totalPrice);
+            Assert.Equal(new OrderItemDTO(ProductId, Quantity), Assert.Single(orderResponse.orderItems));
         }
 
         [Fact]

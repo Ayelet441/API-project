@@ -1,4 +1,5 @@
 ﻿using Entities;
+using Microsoft.EntityFrameworkCore;
 using Repository.Models;
 using System;
 using System.Collections.Generic;
@@ -24,9 +25,7 @@ namespace Repository
 
         public async Task<Order> GetOrderById(int id)
         {
-            Order order = await _dbcontext.Orders.FindAsync(id);
-            if (order == null)
-                return null;
+            Order order = await _dbcontext.Orders.Include(order => order.OrderItems).FirstOrDefaultAsync(order => order.OrderId == id);
             return order;
         }
     }
