@@ -1,7 +1,7 @@
 # Clean code
 
 All code written or changed in this repo must be clean code:
-- **Names**: clear, intention-revealing names in English. PascalCase for types, methods and properties; `_camelCase` for private readonly fields; camelCase for locals and parameters. Interface names start with `I` (`IUserService`). Async methods end with `Async` (`GetUserByIdAsync`). No abbreviations or one-letter names (except loop indexes).
+- **Names**: clear, intention-revealing names in English. PascalCase for types, methods and properties; `_camelCase` for private readonly fields; camelCase for locals and parameters. Interface names start with `I` (`IUserService`). Async methods do not get an `Async` suffix (`GetUserById`, not `GetUserByIdAsync`). No abbreviations or one-letter names (except loop indexes).
 - **Small and focused**: each method does one thing; each class has one responsibility, and stays in its layer (controller → service → repository).
 - **No duplication**: extract repeated logic instead of copying it.
 - **No magic values**: no unexplained numbers or strings in the code. Use named constants, enums or configuration (`appsettings.json`) instead, e.g. `const int MinPasswordScore = 2;` rather than a bare `2`.
@@ -14,7 +14,7 @@ All code written or changed in this repo must be clean code:
 - **No dead code**: no commented-out code, unused `using` lines, unused variables or leftover template comments.
 - **Consistency**: follow the patterns already used in the project. New code should look like it was written by the same person:
   - Same structure in every layer: each entity gets a matching `I<Name>Repository`/`<Name>Repository`, `I<Name>Service`/`<Name>Service` and `<Name>Controller`.
-  - Same naming for the same thing everywhere (e.g. always `GetXByIdAsync`, not `GetX` in one place and `FindX` in another).
+  - Same naming for the same thing everywhere (e.g. always `GetXById`, not `GetX` in one place and `FindX` in another).
   - Same response style in all controllers, and the same formatting, braces and indentation across files.
 - **Readonly dependencies**: injected fields are `private readonly`.
 - **Comments** explain *why*, not *what*; prefer clearer code over a comment.
