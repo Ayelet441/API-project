@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Service;
 using System.Reflection.PortableExecutable;
 using System.Text.Json;
-using DTOs;
+//fix: Removed the duplicate using line, DTOs is already imported above
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -41,6 +41,7 @@ namespace API_hm_3.Controllers
 
         // POST api/<LoginController>
         [HttpPost]
+        //The assignment asks all functions to use async/await: return Task<ActionResult<UserDTOResponse>> and await the service call
         public ActionResult<UserDTOResponse> Post([FromBody] UserDTORequest userDTORegister)
         {
             User user = _mapper.Map<UserDTORequest, User>(userDTORegister);
@@ -57,6 +58,7 @@ namespace API_hm_3.Controllers
             UserDTOResponseLogin userDTOResponseLogin = _mapper.Map<User, UserDTOResponseLogin>(await userService.Login(user));
             if(userDTOResponseLogin != null)
                 return CreatedAtAction(nameof(Get), new { Id = userDTOResponseLogin.userId }, userDTOResponseLogin);
+            //The assignment asks login with a wrong password to return 204: should this be NoContent()?
             return NotFound("שם משתמש או סיסמא אינם נכונים");
         }
 
