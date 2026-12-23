@@ -23,6 +23,7 @@ namespace API_hm_3.Controllers
 
         // POST api/<OrdersController>
         [HttpPost]
+        //The assignment asks all functions to use async/await: return Task<IActionResult> and await the service call
         public IActionResult Post([FromBody] OrderDTORequest orderDTORequest)
         {
             Order order = _mapper.Map<OrderDTORequest, Order>(orderDTORequest);
